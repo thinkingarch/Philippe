@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Philippe Van Caenegem</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;1,6..72,200;1,6..72,300;1,6..72,400&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#1a1815;--dim:#4a4440;--accent:#b04418;--accent2:#c47830;--line:rgba(26,24,21,0.09);--display:'Newsreader',serif;--body:'Outfit',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:var(--body);background:#f6ede2;color:var(--fg);overflow-x:hidden;-webkit-font-smoothing:antialiased}::selection{background:var(--accent);color:#fff}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 5vw;display:flex;justify-content:space-between;align-items:center;background:rgba(244,223,204,0.45);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-bottom:1px solid rgba(26,24,21,0.06)}
+nav .mark{font-family:var(--display);font-size:1rem;font-weight:400;letter-spacing:0.02em}
+nav .links{display:flex;gap:2rem}
+nav .links a{font-size:0.7rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;color:var(--dim);transition:color 0.3s}
+nav .links a:hover{color:var(--accent)}
+
+.hero-bg{position:fixed;top:0;left:0;width:100%;height:100vh;z-index:0}
+#glow{width:100%;height:100%}
+
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 5vw 4rem}
+.hero .k{font-size:0.65rem;font-weight:500;letter-spacing:0.5em;text-transform:uppercase;color:#3d3730;margin-bottom:2rem;opacity:0;animation:fi 0.8s 0.5s forwards}
+.hero h1{font-family:var(--display);font-weight:300;font-size:clamp(2.2rem,5.5vw,4.5rem);line-height:1.15;letter-spacing:-0.015em;max-width:38rem;color:var(--fg);opacity:0;animation:ri 1s 0.8s cubic-bezier(.22,1,.36,1) forwards}
+.hero h1 i{font-style:italic;color:var(--accent)}
+.hero .sub{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(0.95rem,1.4vw,1.15rem);line-height:1.9;color:#33302b;max-width:30rem;margin-top:2rem;opacity:0;animation:fi 0.8s 1.2s forwards}
+@keyframes ri{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{to{opacity:1}}
+@keyframes dotPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}50%{transform:translate(-50%,-50%) scale(1.4);opacity:0.6}}
+
+.content-wrap{position:relative;z-index:2}
+
+section{padding:8rem 5vw;background:transparent}.centered{max-width:56rem;margin:0 auto}
+.lbl{font-size:0.6rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem}
+.sec-h{font-family:var(--display);font-weight:300;font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.25;max-width:42rem;margin-bottom:3rem;color:var(--fg)}.sec-h i{font-style:italic;color:var(--accent)}
+
+.mani{border-top:1px solid var(--line);text-align:center}.mani blockquote{font-family:var(--display);font-weight:300;font-size:clamp(1.6rem,3.2vw,2.6rem);line-height:1.4;max-width:44rem;margin:0 auto;color:var(--fg)}.mani blockquote em{font-style:italic;color:var(--accent2)}.mani .ctx{margin:2rem auto 0;font-weight:400;font-size:0.95rem;line-height:2;color:var(--dim);max-width:36rem}
+
+.origin{border-top:1px solid var(--line)}.origin-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:1rem}.origin-ch{padding:2rem 0;border-top:1px solid var(--line)}.origin-ch .yr{font-size:0.6rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--accent);margin-bottom:0.6rem}.origin-ch h3{font-family:var(--display);font-weight:400;font-size:1.3rem;margin-bottom:0.6rem;line-height:1.3;color:var(--fg)}.origin-ch p{font-weight:300;font-size:0.9rem;line-height:1.85;color:var(--dim)}.origin-ch .cl{margin-top:0.8rem;font-size:0.6rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(26,24,21,0.3)}
+
+.arc{border-top:1px solid var(--line)}.arc-track{display:grid;grid-template-columns:repeat(5,1fr);gap:0;width:100%;position:relative;margin-top:2rem}.arc-track::before{content:'';position:absolute;top:3rem;left:0;right:0;height:1px;background:var(--line);z-index:1}.epoch{text-align:center;padding:1.2rem 1rem 2rem;position:relative;cursor:default;transition:background 0.4s;display:flex;flex-direction:column;align-items:center}.epoch::after{content:'';position:absolute;top:3rem;left:50%;width:9px;height:9px;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%);transition:all 0.3s;z-index:2;animation:dotPulse 2s ease-in-out infinite}.epoch:hover::after{transform:translate(-50%,-50%) scale(1.6);animation:none}.epoch:hover{background:rgba(176,68,24,0.04)}.epoch:nth-child(1)::after{animation-delay:0s}.epoch:nth-child(2)::after{animation-delay:0.4s}.epoch:nth-child(3)::after{animation-delay:0.8s}.epoch:nth-child(4)::after{animation-delay:1.2s}.epoch:nth-child(5)::after{animation-delay:1.6s}.epoch .era{font-family:var(--display);font-size:1.4rem;font-weight:400;color:rgba(26,24,21,0.12);line-height:1;min-height:1.4rem}.epoch h3{font-family:var(--display);font-weight:400;font-style:italic;font-size:0.95rem;margin-top:2.6rem;margin-bottom:0.3rem;color:var(--fg);min-height:2.6rem;display:flex;align-items:center}.epoch .where{font-size:0.55rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);display:block;min-height:1.2rem;margin-bottom:0.8rem}.epoch p{font-size:0.75rem;font-weight:300;line-height:1.7;color:var(--dim);flex:1}
+
+.beliefs{border-top:1px solid var(--line);overflow:hidden}.beliefs-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;margin-top:1rem}
+.belief-card{background:rgba(246,243,237,0.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:2.5rem 2rem;border:1px solid rgba(26,24,21,0.08);cursor:default;opacity:0;transition:opacity 0.9s cubic-bezier(.22,1,.36,1),transform 0.9s cubic-bezier(.22,1,.36,1),border-color 0.4s,box-shadow 0.4s}
+.belief-card.fly-left{transform:translateX(-90px) translateY(20px) rotate(-3deg) scale(0.92)}.belief-card.fly-right{transform:translateX(90px) translateY(20px) rotate(3deg) scale(0.92)}.belief-card.fly-up{transform:translateY(70px) scale(0.92)}.belief-card.fly-down{transform:translateY(-50px) rotate(1deg) scale(0.92)}.belief-card.landed{opacity:1;transform:translateX(0) translateY(0) rotate(0deg) scale(1)}.belief-card:hover{border-color:var(--accent);box-shadow:0 8px 30px rgba(176,68,24,0.08)}.belief-card h3{font-family:var(--display);font-weight:400;font-size:1.2rem;line-height:1.3;margin-bottom:0.8rem;color:var(--fg)}.belief-card p{font-weight:300;font-size:0.85rem;line-height:1.8;color:var(--dim)}
+.belief-card:nth-child(1){transition-delay:0s}.belief-card:nth-child(2){transition-delay:.1s}.belief-card:nth-child(3){transition-delay:.18s}.belief-card:nth-child(4){transition-delay:.26s}.belief-card:nth-child(5){transition-delay:.32s}.belief-card:nth-child(6){transition-delay:.38s}
+
+.now{border-top:1px solid var(--line)}.now-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1rem}.now-card{padding:2.5rem 2rem;border:1px solid rgba(26,24,21,0.08);background:rgba(246,243,237,0.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:all 0.4s;cursor:default;display:flex;flex-direction:column;justify-content:space-between;min-height:20rem}.now-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 30px rgba(176,68,24,0.08)}.now-card .ct{font-size:0.55rem;font-weight:600;letter-spacing:0.35em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem}.now-card h3{font-family:var(--display);font-size:1.6rem;font-weight:400;margin-bottom:0.4rem;color:var(--fg)}.now-card .cr{font-size:0.65rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--dim);margin-bottom:1.2rem}.now-card p{font-weight:300;font-size:0.85rem;line-height:1.8;color:var(--dim)}
+
+.teach{border-top:1px solid var(--line);text-align:center}.teach .sec-h{margin-left:auto;margin-right:auto}.teach-text{font-family:var(--display);font-style:italic;font-weight:300;font-size:1rem;line-height:2;color:var(--dim);max-width:34rem;margin:0 auto 2.5rem}.teach-chips{display:flex;flex-wrap:wrap;gap:0.6rem}.teach-chips span{font-size:0.65rem;font-weight:500;letter-spacing:0.06em;padding:0.6rem 1.2rem;border:1px solid rgba(26,24,21,0.1);background:rgba(246,243,237,0.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--dim);transition:all 0.3s;cursor:default}.teach-chips span:hover{border-color:var(--accent);color:var(--fg)}
+
+.close{text-align:center;min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;border-top:1px solid var(--line)}.close h2{font-family:var(--display);font-weight:300;font-size:clamp(2rem,5.5vw,4.5rem);line-height:1.1;margin-bottom:1.5rem;color:var(--fg)}.close h2 i{font-style:italic;color:var(--accent)}.close .sub{font-family:var(--display);font-style:italic;font-weight:300;font-size:1rem;color:var(--dim);margin-bottom:2.5rem}.close-links{display:flex;gap:2.5rem}.close-links a{font-size:0.65rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;text-decoration:none;color:var(--dim);padding-bottom:0.3rem;border-bottom:1px solid transparent;transition:all 0.3s}.close-links a:hover{color:var(--accent);border-color:var(--accent)}
+footer{padding:2rem 5vw;display:flex;justify-content:space-between;font-size:0.55rem;letter-spacing:0.12em;color:rgba(26,24,21,0.3);text-transform:uppercase;border-top:1px solid var(--line);position:relative;z-index:2}
+.rv{opacity:0;transform:translateY(25px);transition:all 0.8s cubic-bezier(.22,1,.36,1)}.rv.vis{opacity:1;transform:translateY(0)}.rv.d1{transition-delay:0.1s}.rv.d2{transition-delay:0.2s}.rv.d3{transition-delay:0.3s}
+@media(max-width:960px){.arc-track{flex-direction:column}.arc-track::before{display:none}.epoch::after{display:none}.epoch{text-align:left;padding:1.5rem 0;border-bottom:1px solid var(--line)}.epoch p{margin-top:0.8rem}.beliefs-grid{grid-template-columns:1fr}.now-cards{grid-template-columns:1fr}.origin-grid{grid-template-columns:1fr}.close-links{flex-direction:column;gap:1.2rem}nav .links{display:none}footer{flex-direction:column;gap:0.5rem;text-align:center}}
+</style>
+</head>
+<body>
+<nav><div class="mark">Philippe Van Caenegem</div><div class="links"><a href="#arc">Arc</a><a href="#beliefs">Beliefs</a><a href="#now">Now</a><a href="#end">Connect</a></div></nav>
+
+<div class="hero-bg"><canvas id="glow"></canvas></div>
+
+<section class="hero" id="open">
+  <div class="k" id="kTop">AI · Innovation & Transformation · Strategy</div>
+  <h1>Designing the conditions<br>where <i>change</i> becomes possible.</h1>
+  <div class="k" id="kBot" style="margin-top:2rem;margin-bottom:0;opacity:0;animation:fi 0.8s 1.2s forwards">Three decades building startups, rewiring corporations, and teaching others to see what isn't there yet.</div>
+</section>
+
+<div class="content-wrap">
+
+<section class="mani" id="idea"><div class="centered">
+  <blockquote class="rv">Innovation is not a department. It's an <em>architecture</em> — conditions you design so that transformation becomes inevitable.</blockquote>
+  <p class="ctx rv d1">I've spent twenty-five years proving this — in AI labs, in boardrooms, in lecture halls, and in the founding moments of new companies. Breakthroughs happen when you build the right structure around the right people.</p>
+</div></section>
+
+<section class="origin" id="origin"><div class="centered">
+  <div class="lbl rv">Before Agents were hip.</div>
+  <h2 class="sec-h rv" style="max-width:none">In 1998, I co-founded an <i>autonomous agents &amp; avatars</i> company. The world wasn't ready.</h2>
+  <div class="origin-grid">
+    <div class="origin-ch rv"><div class="yr">Brussels · VUB · Late 1990s</div><h3>The spark: autonomous systems</h3><p>While studying applied computer science at the Vrije Universiteit Brussel, I discovered autonomous systems — software agents that could perceive, reason, and act on their own. Architecture gives intelligence a place to live. Agents gave it a mind.</p></div>
+    <div class="origin-ch rv d1"><div class="yr">Realactor · Brussels → USA · 1998</div><h3>Building thinking machines</h3><p>I co-founded Realactor, a autonomous agents &amp; avatars technology startup. We built high fidelity avatar systems that could interact with humans in natural language — two decades before "agentic AI" became a buzzword. We took the work from Brussels to the United States, serving Microsoft, Philips, and the major entertainment studios.</p><div class="cl">Microsoft · Philips · Major Studios</div></div>
+    <div class="origin-ch rv d2"><div class="yr">OPERALTA · 2023 → Now</div><h3>Full circle: multi-agent intelligence</h3><p>Twenty-five years later, the world caught up. Today I'm building OPERALTA — where multiple AI agents and human experts reach decisions through structured consensus. The autonomous agent I imagined in Brussels has become a collective intelligence architecture.</p></div>
+    <div class="origin-ch rv d3"><div class="yr">The through-line</div><h3>What architecture taught AI</h3><p>The architect's instinct — that every system needs structure, flow, and purpose — has defined my approach to AI from day one. Realactor wasn't just code. OPERALTA isn't just a model. They're architectures for thinking.</p></div>
+  </div>
+</div></section>
+
+<section class="arc" id="arc"><div class="centered"><div class="lbl rv">The arc</div><div class="arc-track">
+  <div class="epoch rv"><div class="era">I</div><h3>The Architect</h3><div class="where">Brussels · 1993</div><p>Award-winning projects at Philippe Samyn & Partners. Design is a system, not a surface.</p></div>
+  <div class="epoch rv d1"><div class="era">II</div><h3>The AI Pioneer</h3><div class="where">Brussels → USA · 1998</div><p>Co-founded Realactor: autonomous agents &amp; avatars for Microsoft, Philips, the studios. High fidelity avatar systems before the vocabulary existed.</p></div>
+  <div class="epoch rv d2"><div class="era">III</div><h3>The Innovation Strategist</h3><div class="where">Europe & Boston · 2004</div><p>Founded ThinkingArch. Partner at Altran. Managing Partner at Synectics, Boston. Fortune 500 transformation across two continents.</p></div>
+  <div class="epoch rv d3"><div class="era">IV</div><h3>The Transformation Architect</h3><div class="where">Salesforce · 2014</div><p>Senior Managing Director, Strategic Innovation. Built the global Office of Innovation. Design thinking at enterprise scale.</p></div>
+  <div class="epoch rv"><div class="era">V</div><h3>The Builder, Again</h3><div class="where">Geneva · Now</div><p>OPERALTA. Evident Growth. New Wind Ventures. Where AI, strategy, and human ingenuity converge.</p></div>
+</div></div></section>
+
+<section class="beliefs" id="beliefs"><div class="centered"><div class="lbl rv">What I believe</div><h2 class="sec-h rv">Six convictions from twenty-five years of <i>building</i>.</h2><div class="beliefs-grid">
+  <div class="belief-card fly-left"><h3>Transformation is architecture, not motivation.</h3><p>Organizations change when you redesign the structures — decisions, incentives, information flow — that made the old behavior inevitable.</p></div>
+  <div class="belief-card fly-up"><h3>AI's future is collective, not individual.</h3><p>The most consequential decisions will emerge from orchestrated consensus between multiple agents — human and artificial — reasoning together.</p></div>
+  <div class="belief-card fly-right"><h3>Creativity is an engineering discipline.</h3><p>Breakthroughs follow patterns. The conditions can be designed, the process structured, the environment built. The spark remains human.</p></div>
+  <div class="belief-card fly-right"><h3>SaaS is over. AI-native is next.</h3><p>The SaaS era built features around databases. The AI-native era builds intelligence around decisions. Europe has the instinct to lead it.</p></div>
+  <div class="belief-card fly-down"><h3>Innovation strategy must be accountable.</h3><p>Workshops without outcomes have failed a generation. Real innovation changes the P&L, the org chart, or the market. Everything else is theatre.</p></div>
+  <div class="belief-card fly-left"><h3>Designers are the future ai-wizards.</h3><p>Holding complexity, balancing constraints, seeing systems, delivering something real — the best preparation for entrepreneurs of the ai-epoch.</p></div>
+</div></div></section>
+
+<section class="now" id="now"><div class="centered"><div class="lbl rv">What I'm building now</div><h2 class="sec-h rv">Three ventures. One thesis: <i>intelligence needs architecture.</i></h2><div class="now-cards">
+  <div class="now-card rv"><div><div class="ct">Co-Founder</div><h3>OPERALTA</h3><div class="cr">AI-Native Decision Intelligence</div></div><p>Multi-agent consensus architecture for founders, investors, and advisors. Decision-making as a design problem.</p></div>
+  <div class="now-card rv d1"><div><div class="ct">Investment Thesis</div><h3>Evident Growth</h3><div class="cr">European Tech Growth Equity</div></div><p>Growth equity at the SaaS-to-AI-native inflection. Confidential AI, Agentic Decision-Making, European digital sovereignty.</p></div>
+  <div class="now-card rv d2"><div><div class="ct">Chairman</div><h3>New Wind Ventures</h3><div class="cr">Sustainability × AI</div></div><p>Venture platform where AI-native thinking meets sustainability. The most important architectures determine whether our systems survive.</p></div>
+</div></div></section>
+
+<section class="teach"><div class="centered"><div class="lbl rv">Teaching & thought leadership</div><h2 class="sec-h rv">Ideas only matter if you can <i>transmit</i> them.</h2><p class="teach-text rv d1">Creativity, innovation strategy, and design thinking — taught at demanding institutions and spoken on stages from Singapore to Geneva. Transformation is a learnable, designable, repeatable act.</p></div></section>
+
+<section class="close" id="end"><h2 class="rv">Let's architect<br>what's <i>next</i>.</h2><p class="sub rv d1">Geneva — and wherever the next transformation lives.</p><div class="close-links rv d2"><a href="https://www.linkedin.com/in/philippevanca/" target="_blank">LinkedIn</a><a href="https://www.operalta.com" target="_blank">OPERALTA</a></div></section>
+
+</div>
+
+<footer><span>&copy; 2026 Philippe Van Caenegem</span><span>Built at the intersection</span></footer>
+
+<script>
+var c = document.getElementById('glow');
+var gl = c.getContext('2d');
+var W, H, dpr;
+function sz() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  var r = c.getBoundingClientRect();
+  W = r.width; H = r.height;
+  c.width = W * dpr; c.height = H * dpr;
+  gl.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+sz(); addEventListener('resize', sz);
+
+// ═══════════════════════════════════════════════════
+// ANIMATED COLOR BANDS
+// Colors shift continuously — each band's hue, saturation
+// and lightness morph over time in a slow wave
+// ═══════════════════════════════════════════════════
+
+// Base HSL values for each band (innermost to outermost)
+// [hue, saturation, lightness]
+var baseHSL = [
+  [272, 28, 70],   // lavender purple
+  [292, 22, 70],   // mauve purple
+  [340, 20, 74],   // mauve pink
+  [  4, 22, 75],   // dusty rose
+  [ 14, 30, 75],   // warm rose
+  [ 22, 40, 75],   // salmon
+  [ 26, 42, 77],   // peach salmon
+  [ 30, 40, 79],   // warm peach
+  [ 32, 38, 82],   // apricot
+  [ 28, 34, 84],   // light apricot
+  [ 26, 28, 87],   // sand
+  [ 28, 22, 90],   // light sand
+  [ 30, 18, 93],   // warm cream
+];
+
+var N = baseHSL.length;
+
+function getColor(i, t) {
+  var b = baseHSL[i];
+  // Each band shifts through hue space in a slow sine wave
+  // Different speeds and phases per band create a flowing chromatic shift
+  var hShift = Math.sin(t * 0.12 + i * 0.5) * 18;
+  var sShift = Math.sin(t * 0.08 + i * 0.7 + 1) * 8;
+  var lShift = Math.sin(t * 0.1 + i * 0.3 + 2) * 3;
+
+  var h = (b[0] + hShift + 360) % 360;
+  var s = Math.max(5, Math.min(60, b[1] + sShift));
+  var l = Math.max(65, Math.min(95, b[2] + lShift));
+
+  return 'hsl(' + h.toFixed(1) + ',' + s.toFixed(1) + '%,' + l.toFixed(1) + '%)';
+}
+
+function frame(t) {
+  t *= 0.001;
+  // Animated background base color
+  gl.fillStyle = getColor(N - 1, t);
+  gl.fillRect(0, 0, W, H);
+
+  var ox = W * 0.50 + Math.sin(t * 0.08) * W * 0.02;
+  var oy = H * 1.65 + Math.cos(t * 0.06) * H * 0.02;
+
+  var maxR = Math.hypot(W * 0.6, H * 1.8);
+  var bandW = maxR / (N + 1);
+
+  for (var i = N - 1; i >= 0; i--) {
+    var breathe = Math.sin(t * 0.15 + i * 0.3) * bandW * 0.04;
+    var radius = (i + 1) * bandW + breathe;
+    gl.fillStyle = getColor(i, t);
+    gl.beginPath();
+    gl.arc(ox, oy, radius, 0, Math.PI * 2);
+    gl.fill();
+  }
+}
+
+requestAnimationFrame(function loop(t) { frame(t); requestAnimationFrame(loop); });
+
+// Match kBot max-width to kTop rendered width
+function matchKicker() {
+  var top = document.getElementById('kTop');
+  var bot = document.getElementById('kBot');
+  if (top && bot) { bot.style.maxWidth = top.offsetWidth + 'px'; }
+}
+matchKicker();
+addEventListener('resize', matchKicker);
+
+var obs = new IntersectionObserver(function(es) {
+  es.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.rv').forEach(function(el) { obs.observe(el); });
+var cardObs = new IntersectionObserver(function(es) {
+  es.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('landed'); cardObs.unobserve(e.target); } });
+}, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.belief-card').forEach(function(el) { cardObs.observe(el); });
+</script>
+</body>
+</html>
